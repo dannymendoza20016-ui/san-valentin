@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una Pregunta Especial ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #ffe6e6; /* Fondo rosita suave */
+      font-family: 'Arial', sans-serif;
+      overflow: hidden; /* Evita scroll si el botón se mueve mucho */
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 90%;
+      width: 400px;
+      position: relative; /* Importante para que el botón NO se mueva dentro de la caja */
+      z-index: 10;
+    }
+
+    h1 {
+      color: #d32f2f;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    p {
+      color: #555;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    /* La imagen o GIF principal */
+    .gif-container img {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    /* Contenedor de los botones */
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      height: 60px; /* Espacio reservado para que no salten los elementos */
+      position: relative;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .yes-btn {
+      background-color: #4CAF50; /* Verde */
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.1);
+      background-color: #45a049;
+    }
+
+    .no-btn {
+      background-color: #f44336; /* Rojo */
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      position: absolute; /* Para poder moverlo libremente */
+      /* Inicialmente centrado relativo al contenedor, ajustaremos con JS si es necesario */
+    }
+
+    /* Pantalla de éxito (oculta al principio) */
+    #success-screen {
+      display: none;
+    }
+
+    /* Animación de corazones flotando */
+    .heart {
+      position: absolute;
+      color: #e91e63;
+      animation: float 4s linear infinite;
+      top: 100%;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card" id="question-card">
+    <div class="gif-container">
+      <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Cute Bear">
+    </div>
+
+    <h1>¿Melanie...</h1>
+    <p>¿Quieres ser mi San Valentín? 🌹</p>
+
+    <div class="btn-container">
+      <button class="yes-btn" onclick="aceptar()">¡SÍ! 😍</button>
+      <button class="no-btn" id="btn-no" onmouseover="moverBoton()" ontouchstart="moverBoton()">No 😢</button>
+    </div>
+  </div>
+
+  <div class="card" id="success-screen">
+    <div class="gif-container">
+        <img src="https://media.tenor.com/ivKWdfdbV3EAAAAi/goma-goma-cat.gif" alt="Happy Cat">
+    </div>
+    <h1>¡Sabía que dirías que sí! ❤️</h1>
+    <p>Te amo mucho. Gracias por hacerme feliz.</p>
+    <p><small>(Ya no hay vuelta atrás jeje)</small></p>
+  </div>
+
+  <script>
+    const btnNo = document.getElementById('btn-no');
+    
+    // Función para mover el botón "No" aleatoriamente
+    function moverBoton() {
+      const anchoVentana = window.innerWidth;
+      const altoVentana = window.innerHeight;
+
+      // Calcular nueva posición aleatoria dentro de la ventana segura
+      // Restamos el tamaño del botón para que no se salga
+      const nuevoX = Math.random() * (anchoVentana - 150); 
+      const nuevoY = Math.random() * (altoVentana - 150);
+
+      btnNo.style.position = 'fixed'; // Cambiamos a fixed para que se mueva por toda la pantalla
+      btnNo.style.left = `${nuevoX}px`;
+      btnNo.style.top = `${nuevoY}px`;
+    }
+
+    // Función cuando dice que SÍ
+    function aceptar() {
+      document.getElementById('question-card').style.display = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+      crearLluviaCorazones();
+    }
+
+    // Función decorativa: Lluvia de corazones
+    function crearLluviaCorazones() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+        heart.style.animationDuration = Math.random() * 2 + 3 + 's'; 
+        document.body.appendChild(heart);
+        
+        // Limpiar corazones viejos para no saturar
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }, 300);
+    }
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
